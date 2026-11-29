@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #7a1c2e;
+  --color-maroon-dark: #4e0f1c;
+  --color-maroon-deep: #3a0a14;
+  --color-gold: #e3a82b;
+  --color-gold-soft: #f6d68b;
+  --color-cream: #fbf5ec;
+  --color-ivory: #fffaf2;
+  --color-teal: #1f6f6b;
+  --color-rose: #f3c9c4;
+  --color-ink: #2b1a1d;
+
+  --font-display: "Cormorant Garamond", "Noto Serif Gujarati", Georgia, serif;
+  --font-gu: "Noto Serif Gujarati", "Cormorant Garamond", serif;
+  --font-sans: "DM Sans", "Hind Vadodara", system-ui, sans-serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+/* Gujarati glyphs need a little extra line height */
+:lang(gu) { line-height: 1.75; }
+
+::selection { background: var(--color-gold); color: var(--color-maroon-deep); }
+
+/* Bandhani dot patterns (Jamnagar tie-dye) */
+.bandhani {
+  background-image:
+    radial-gradient(circle, rgba(246, 214, 139, 0.75) 1.6px, transparent 2.4px),
+    radial-gradient(circle, rgba(244, 143, 177, 0.7) 1.5px, transparent 2.3px),
+    radial-gradient(circle, rgba(111, 211, 176, 0.65) 1.4px, transparent 2.2px),
+    radial-gradient(circle, rgba(141, 184, 240, 0.6) 1.4px, transparent 2.2px),
+    radial-gradient(circle, rgba(255, 250, 242, 0.55) 1.2px, transparent 2px);
+  background-size: 24px 24px, 48px 48px, 48px 48px, 48px 48px, 24px 24px;
+  background-position: 0 0, 12px 12px, 36px 12px, 12px 36px, 12px 12px;
+}
+.bandhani-soft {
+  background-image:
+    radial-gradient(circle, rgba(122, 28, 46, 0.12) 1.6px, transparent 2.4px),
+    radial-gradient(circle, rgba(227, 168, 43, 0.28) 1.5px, transparent 2.3px),
+    radial-gradient(circle, rgba(233, 100, 146, 0.22) 1.5px, transparent 2.3px),
+    radial-gradient(circle, rgba(31, 150, 120, 0.2) 1.4px, transparent 2.2px),
+    radial-gradient(circle, rgba(70, 120, 200, 0.16) 1.4px, transparent 2.2px);
+  background-size: 26px 26px, 52px 52px, 52px 52px, 52px 52px, 52px 52px;
+  background-position: 0 0, 13px 13px, 39px 13px, 13px 39px, 39px 39px;
+}
+
+/* Stitched dashed borders */
+.stitch { outline: 2px dashed rgba(227, 168, 43, 0.7); outline-offset: -8px; }
+.stitch-maroon { outline: 1.5px dashed rgba(122, 28, 46, 0.35); outline-offset: -7px; }
+
+/* Measuring tape ruler */
+.tape {
+  background-color: var(--color-gold);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(58, 10, 20, 0.7) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(90deg, rgba(58, 10, 20, 0.9) 0 1.5px, transparent 1.5px 50px);
+  background-size: 100% 45%, 100% 80%;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 0;
+}
+
+.text-balance { text-wrap: balance; }
+
+/* Hide the system cursor only when the needle cursor is active */
+.needle-on, .needle-on a, .needle-on button, .needle-on label, .needle-on select, .needle-on summary { cursor: none; }
+.needle-on input, .needle-on textarea { cursor: text; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
